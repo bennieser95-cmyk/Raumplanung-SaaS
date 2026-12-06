@@ -1,13 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { CORE_ROUTES, gotoOrFixme } from "./support/routes";
+import { AUTH_ROUTES, gotoPage } from "./support/routes";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
-for (const path of CORE_ROUTES) {
+for (const { path } of AUTH_ROUTES) {
   test(`${path} hat keine axe-Verstöße (WCAG 2.1 A/AA)`, async ({ page }) => {
     test.setTimeout(60_000);
-    await gotoOrFixme(page, path);
+    await gotoPage(page, path);
     await expect(page.getByRole("main")).toBeVisible();
 
     const results = await new AxeBuilder({ page })

@@ -9,39 +9,7 @@
  * Zuordnung zu Tailwind-Utilities über @theme inline. Ein späterer Dark-Mode
  * überschreibt nur die Variablen unter `.dark` (siehe @custom-variant).
  *
- * Geprüfte Kontraste (WCAG 2.1 AA; Text ≥ 4,5:1, UI-Elemente/Grafik ≥ 3:1):
- *   Text #1B2541 auf Karte #FFFFFF ........................ 15,13:1
- *   Text #1B2541 auf Hintergrund #F5F7FB .................. 14,11:1
- *   Sekundärtext #5A6380 auf #FFFFFF / #F5F7FB ............ 5,95:1 / 5,54:1
- *   Weiß auf Primär #5B3DF5 ............................... 6,12:1
- *   Weiß auf Verlaufsende #6B4EFF ......................... 5,05:1
- *     (Vorlage #7C5CFF hätte nur 4,35:1 → bewusst abgedunkelt)
- *   Primär #5B3DF5 als Link/Fokusring auf #FFFFFF/#F5F7FB . 6,12:1 / 5,71:1
- *   Weiß auf Sidebar #11163A .............................. 17,50:1
- *   Sidebar-Sekundärtext #C3C8E3 auf #11163A .............. 10,58:1
- *   Sidebar-Fokusring #A99BFF auf #11163A ................. 7,35:1
- *   Weiß auf Zähler-Badge #D92D20 ......................... 4,83:1
- *   Eingabe-Rahmen #7A8499 auf #FFFFFF .................... 3,76:1
- *   Status-Flächen (Grundriss) auf #FFFFFF / #F5F7FB:
- *     frei #15923F ........................................ 4,03:1 / 3,75:1
- *     belegt #C76A00 ...................................... 3,83:1 / 3,57:1
- *     nicht verfügbar #768093 ............................. 3,98:1 / 3,71:1
- *     meins #2563EB ....................................... 5,17:1 / 4,82:1
- *     Wartung #667085 (+ Streifenmuster) .................. 4,97:1
- *   Status-Badges (Text auf getönter Fläche):
- *     frei #126B3A auf #E7F6EC ............................ 5,89:1
- *     belegt #9A4A00 auf #FFF1E0 .......................... 5,64:1
- *     nicht verfügbar #475467 auf #EEF1F5 ................. 6,79:1
- *     meins #1D4ED8 auf #E6EEFF ........................... 5,76:1
- *     Wartung #344054 auf #EAECF0 (dunkelster Streifen #DCDFE5) 8,84:1 / 7,84:1
- *   Systemstatus-Badges:
- *     ok #067647 auf #E7F6EC .............................. 5,09:1
- *     eingeschränkt #B54708 auf #FFF4E5 ................... 4,99:1
- *     ausgefallen #B42318 auf #FEF0EF ..................... 5,92:1
- *   Trend: steigend #067647 / fallend #B42318 auf #FFFFFF .. 5,69:1 / 6,57:1
- *   Kennzahl-Icon-Quadrate (weißes Icon, Grafik ≥ 3:1):
- *     Violett #5B3DF5 6,12 · Grün #15923F 4,03 · Orange #EA580C 3,56 ·
- *     Blau #2563EB 5,17 · Pink #DB2777 4,60
+ * Statusfarben und Textbeschriftungen bleiben unabhängig vom Dashboard-Layout.
  */
 
 @custom-variant dark (&:is(.dark *));
@@ -163,37 +131,37 @@
 :root {
   --radius: 0.5rem;
 
-  --background: #f5f7fb;
-  --foreground: #1b2541;
-  --heading: #1b2541;
-  --card: #ffffff;
+  --background: #eaf1f7;
+  --foreground: #20364c;
+  --heading: #20364c;
+  --card: #f8fbfd;
   --card-foreground: #1b2541;
   --popover: #ffffff;
   --popover-foreground: #1b2541;
-  --primary: #5b3df5;
-  --primary-hover: #4a2fd9;
+  --primary: #24659c;
+  --primary-hover: #194f7c;
   --primary-foreground: #ffffff;
-  --primary-gradient: linear-gradient(135deg, #5b3df5 0%, #6b4eff 100%);
-  --secondary: #eef1f7;
+  --primary-gradient: linear-gradient(135deg, #24659c 0%, #2e76a6 100%);
+  --secondary: #e5eef5;
   --secondary-foreground: #1b2541;
-  --muted: #eef1f7;
-  --muted-foreground: #5a6380;
-  --accent: #efebff;
+  --muted: #e5eef5;
+  --muted-foreground: #52677b;
+  --accent: #e0eff8;
   --accent-foreground: #1b2541;
   --destructive: #b42318;
-  --border: #e3e8ef;
+  --border: #d3e0e9;
   --input: #7a8499;
-  --ring: #5b3df5;
+  --ring: #24659c;
 
-  --sidebar: #11163a;
-  --sidebar-foreground: #ffffff;
-  --sidebar-muted: #c3c8e3;
-  --sidebar-primary: #5b3df5;
+  --sidebar: #f2f7fb;
+  --sidebar-foreground: #20364c;
+  --sidebar-muted: #4f6578;
+  --sidebar-primary: #24659c;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1e2550;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #262d5c;
-  --sidebar-ring: #a99bff;
+  --sidebar-accent: #e0edf5;
+  --sidebar-accent-foreground: #20364c;
+  --sidebar-border: #d3e0e9;
+  --sidebar-ring: #24659c;
 
   --success: #067647;
   --success-subtle: #e7f6ec;
@@ -235,7 +203,7 @@
   --system-down-subtle: #fef0ef;
   --system-down-foreground: #b42318;
 
-  --kpi-violet: #5b3df5;
+  --kpi-violet: #24659c;
   --kpi-green: #15923f;
   --kpi-orange: #ea580c;
   --kpi-blue: #2563eb;
@@ -249,9 +217,9 @@
   --chart-4: #2563eb;
   --chart-5: #db2777;
 
-  --elevation-card: 0 1px 2px rgb(17 22 58 / 0.04), 0 4px 16px rgb(17 22 58 / 0.06);
-  --elevation-card-hover: 0 2px 4px rgb(17 22 58 / 0.06), 0 8px 24px rgb(17 22 58 / 0.1);
-  --elevation-pill: 0 6px 16px rgb(91 61 245 / 0.35);
+  --elevation-card: 0 2px 10px rgb(41 75 102 / 0.06);
+  --elevation-card-hover: 0 5px 20px rgb(41 75 102 / 0.12);
+  --elevation-pill: 0 4px 12px rgb(36 101 156 / 0.2);
 }
 
 @layer base {
@@ -283,6 +251,142 @@
 @layer utilities {
   .bg-primary-gradient {
     background-image: var(--primary-gradient);
+  }
+
+  @layer components {
+    .auth-shell {
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at 15% 15%, #d7eaf5, transparent 48%), var(--background);
+    }
+    .auth-card {
+      width: 100%; max-width: 29rem; margin-block: 3rem; padding: clamp(1.5rem, 5vw, 2.5rem);
+      border: 1px solid var(--border); border-radius: 1.25rem; background: var(--card);
+      color: var(--foreground); box-shadow: var(--elevation-card-hover);
+    }
+    .auth-brand-icon {
+      display: inline-flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center;
+      border-radius: .7rem; color: white; background: var(--primary-gradient);
+    }
+    .auth-card label { font-size: .875rem; font-weight: 600; }
+    .auth-card input:not([type="hidden"]) { min-width: 0; min-height: 2.75rem; border-color: var(--input); border-radius: .5rem; background: white; font-weight: 400; }
+    .workspace-root { min-width: 0; width: 100%; }
+    .dashboard-layout { display: grid; gap: 1.25rem; }
+    .dashboard-plan { display: flex; flex-direction: column; }
+    .dashboard-insights { display: grid; align-content: start; gap: 1rem; min-width: 0; }
+    .dashboard-metric { background: linear-gradient(145deg, #f8fbfd, #edf5fa); }
+    .dashboard-eyebrow { display: flex; align-items: center; gap: .4rem; color: var(--primary); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .dashboard-plan-canvas {
+      flex: 1; min-height: 20rem; margin-top: 1rem; border: 1px solid #d5e4ed; border-radius: .75rem;
+      background-color: #edf5fa;
+      background-image: linear-gradient(#dceaf2 1px, transparent 1px), linear-gradient(90deg, #dceaf2 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dashboard-plan-canvas svg { display: block; min-height: 20rem; }
+    .dashboard-plan-empty { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 20rem; }
+    .dashboard-space-list { display: grid; gap: .5rem; padding: 0 0 1rem; }
+    .dashboard-space-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
+    .workspace-panel {
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      background: var(--card);
+      box-shadow: var(--elevation-card);
+    }
+    .workspace-welcome {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border-radius: 1.25rem;
+      background: var(--primary-gradient);
+      color: var(--primary-foreground);
+    }
+    .workspace-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.75rem; height: 2.75rem; border-radius: .85rem;
+      color: var(--primary); background: var(--accent);
+    }
+    .workspace-field {
+      display: flex; min-width: 0; flex-direction: column; gap: .5rem;
+      color: var(--foreground); font-size: .875rem; font-weight: 500;
+    }
+    .workspace-field input, .workspace-select {
+      min-height: 2.75rem; font-weight: 400; background: var(--card);
+    }
+    .workspace-select {
+      width: 100%; min-width: 0; border: 1px solid var(--input); border-radius: .5rem;
+      padding: .5rem .65rem; color: var(--foreground); font-size: .875rem;
+    }
+    .workspace-form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .workspace-dialog {
+      position: fixed; inset: 0; margin: auto;
+      width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem);
+      overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1.5rem; background: var(--card); color: var(--foreground);
+      box-shadow: var(--elevation-card-hover);
+    }
+    .workspace-dialog::backdrop { background: rgb(17 22 58 / .5); backdrop-filter: blur(3px); }
+    .workspace-error, .workspace-success {
+      padding: .8rem 1rem; border-radius: .65rem; font-size: .875rem; overflow-wrap: anywhere;
+    }
+    .workspace-error { background: var(--system-down-subtle); color: var(--system-down-foreground); }
+    .workspace-success { background: var(--system-ok-subtle); color: var(--system-ok-foreground); }
+    .workspace-status {
+      display: inline-flex; align-items: center; align-self: flex-start;
+      border-radius: 999px; padding: .25rem .6rem; font-size: .75rem; font-weight: 600;
+      background: var(--status-unavailable-subtle); color: var(--status-unavailable-foreground);
+    }
+    .workspace-status-green { background: var(--status-free-subtle); color: var(--status-free-foreground); }
+    .workspace-status-orange { background: var(--status-occupied-subtle); color: var(--status-occupied-foreground); }
+    .workspace-status-blue { background: var(--status-mine-subtle); color: var(--status-mine-foreground); }
+    .workspace-editor { padding-block: 1rem; border-bottom: 1px solid var(--border); }
+    .workspace-editor:last-child { border-bottom: 0; }
+    .workspace-editor summary { cursor: pointer; font-size: .9rem; font-weight: 600; overflow-wrap: anywhere; min-height: 2rem; }
+    .workspace-checks { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: .75rem; border: 1px solid var(--border); border-radius: .6rem; }
+    .workspace-checks label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: .875rem; }
+    .workspace-checks input { accent-color: var(--primary); width: 1rem; height: 1rem; }
+    .workspace-table-scroll { width: 100%; overflow-x: auto; }
+    .workspace-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+    .workspace-table th, .workspace-table td { border-bottom: 1px solid var(--border); padding: .9rem .75rem; vertical-align: middle; }
+    .workspace-table thead th { color: var(--muted-foreground); font-weight: 500; background: var(--muted); }
+    .workspace-definition { display: grid; gap: 1rem; font-size: .875rem; }
+    .workspace-definition > div { display: grid; gap: .25rem; }
+    .workspace-definition dt { color: var(--muted-foreground); }
+    .workspace-definition dd { font-weight: 500; }
+    .workspace-chart { display: flex; align-items: flex-end; justify-content: space-around; gap: .5rem; min-height: 12rem; }
+    .workspace-chart-column { display: flex; flex: 1; min-width: 0; align-items: center; flex-direction: column; gap: .5rem; }
+    .workspace-chart-bar { width: min(100%, 2.75rem); border-radius: .4rem .4rem .1rem .1rem; background: var(--primary-gradient); }
+    .workspace-month { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+    .workspace-calendar-day { min-width: 0; border: 1px solid var(--border); border-radius: .8rem; padding: .85rem; background: var(--card); box-shadow: var(--elevation-card); }
+    .workspace-today { border-color: var(--primary); box-shadow: inset 0 2px var(--primary); }
+    .workspace-calendar-event, .workspace-calendar-block { border-radius: .5rem; padding: .6rem; font-size: .75rem; overflow-wrap: anywhere; }
+    .workspace-calendar-event { color: var(--status-occupied-foreground); background: var(--status-occupied-subtle); border-left: 3px solid var(--status-occupied); }
+    .workspace-calendar-own { color: var(--status-mine-foreground); background: var(--status-mine-subtle); border-color: var(--status-mine); }
+    .workspace-calendar-block { color: var(--status-maintenance-foreground); background: var(--status-maintenance-subtle); background-image: var(--status-maintenance-pattern); border-left: 3px solid var(--status-maintenance); }
+  }
+
+  @media (min-width: 640px) {
+    .workspace-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .workspace-month { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .workspace-definition > div { grid-template-columns: minmax(8rem, 1fr) 2fr; }
+  }
+  @media (min-width: 1280px) {
+    .dashboard-layout { grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 1fr); align-items: stretch; }
+    .workspace-form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .workspace-month { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  }
+  @media print {
+    aside, header, nav, [data-slot="sonner"] { display: none !important; }
+    body, main, .workspace-panel { background: white !important; color: black !important; }
+    body > div, .md\:pl-sidebar-rail, .lg\:pl-sidebar { padding-left: 0 !important; }
+    main { max-width: none !important; padding: 0 !important; display: block !important; }
+    .workspace-panel { box-shadow: none; break-inside: avoid; margin-block: 1rem; }
+    .workspace-table-scroll { overflow: visible; }
+    .workspace-table { font-size: 10pt; }
+    a { color: black !important; }
   }
   .bg-maintenance-pattern {
     background-image: var(--status-maintenance-pattern);

@@ -16,13 +16,13 @@ export function Brand({ className, labelClassName, onNavigate }: BrandProps) {
       href="/dashboard"
       onNavigate={onNavigate}
       className={cn(
-        "flex items-center gap-3 rounded-lg text-sidebar-foreground",
+        "flex min-h-11 min-w-11 items-center gap-3 rounded-lg text-sidebar-foreground",
         className
       )}
     >
       <span
         aria-hidden="true"
-        className="bg-primary-gradient flex size-9 shrink-0 items-center justify-center rounded-lg shadow-pill"
+        className="bg-primary-gradient flex size-9 shrink-0 items-center justify-center rounded-lg text-white shadow-pill"
       >
         <LayoutGrid className="size-5" />
       </span>

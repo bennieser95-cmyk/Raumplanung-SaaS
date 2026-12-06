@@ -1,9 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { CalendarRange, ChevronDown, LifeBuoy, LogOut, UserRound } from "lucide-react"
-import { toast } from "sonner"
+import { ChevronDown, LifeBuoy, LogOut, UserRound } from "lucide-react"
 
+import { signOut } from "@/app/(auth)/actions"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -14,106 +14,70 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 
-import { placeholderUser } from "./nav-config"
+export function UserMenu({ name, role }: { name?: string; role?: string }) {
+  const displayName = name?.trim()
+  const initials = displayName
+    ?.split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toLocaleUpperCase("de")
+  const label = displayName
+    ? `Benutzermenü für ${displayName}${role ? `, ${role}` : ""}`
+    : "Benutzermenü"
 
-export function LocationSelect() {
-  return (
-    <Select defaultValue="alle">
-      <SelectTrigger
-        aria-label="Alle Standorte auswählen"
-        className="h-10 w-full min-w-0 bg-card sm:w-48"
-      >
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent position="popper">
-        <SelectItem value="alle">Alle Standorte</SelectItem>
-        <SelectItem value="platzhalter" disabled>
-          Standorte folgen in Phase 4
-        </SelectItem>
-      </SelectContent>
-    </Select>
-  )
-}
-
-export function DateRangeButton() {
-  return (
-    <Button
-      variant="outline"
-      className="h-10 w-full justify-start bg-card sm:w-auto"
-      onClick={() =>
-        toast.info("Zeitraumauswahl folgt", {
-          description: "Die Auswahl des Datumsbereichs wird in Phase 3 umgesetzt.",
-        })
-      }
-    >
-      <CalendarRange aria-hidden="true" />
-      <span>
-        <span className="sr-only">Zeitraum: </span>Diese Woche
-      </span>
-    </Button>
-  )
-}
-
-export function UserMenu() {
-  const user = placeholderUser
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
+          aria-label={label}
           className="h-11 gap-2 rounded-full px-1.5 lg:pr-3"
         >
-          <Avatar size="lg">
+          <Avatar size="lg" aria-hidden="true">
             <AvatarFallback className="bg-accent font-semibold text-primary">
-              {user.initials}
+              {initials || <UserRound aria-hidden="true" />}
             </AvatarFallback>
           </Avatar>
-          <span className="hidden flex-col items-start leading-tight lg:flex">
-            <span className="text-sm font-semibold text-heading">
-              {user.name}
+          {displayName ? (
+            <span className="hidden max-w-40 flex-col items-start leading-tight lg:flex">
+              <span className="max-w-full truncate text-sm font-semibold text-heading">
+                {displayName}
+              </span>
+              {role ? <span className="text-xs text-muted-foreground">{role}</span> : null}
             </span>
-            <span className="text-xs text-muted-foreground">{user.role}</span>
-          </span>
-          <span className="sr-only">
-            Benutzermenü für {user.name}, {user.role}
-          </span>
-          <ChevronDown
-            aria-hidden="true"
-            className="hidden text-muted-foreground lg:block"
-          />
+          ) : null}
+          <ChevronDown aria-hidden="true" className="hidden text-muted-foreground lg:block" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
-        <DropdownMenuLabel className="text-sm">
-          <span className="block font-semibold text-heading">{user.name}</span>
-          <span className="block font-normal">{user.role}</span>
+      <DropdownMenuContent align="end" className="w-60 max-w-[calc(100vw-1rem)]">
+        <DropdownMenuLabel>
+          <span className="block truncate">{displayName || "Konto"}</span>
+          {role ? <span className="block font-normal">{role}</span> : null}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
+        <DropdownMenuItem asChild className="min-h-11 px-3">
           <Link href="/einstellungen">
             <UserRound aria-hidden="true" />
             Profil &amp; Einstellungen
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild>
+        <DropdownMenuItem asChild className="min-h-11 px-3">
           <Link href="/hilfe">
             <LifeBuoy aria-hidden="true" />
-            Hilfe &amp; Support
+            Hilfe
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem disabled>
-          <LogOut aria-hidden="true" />
-          Abmelden (folgt mit der Anmeldung)
-        </DropdownMenuItem>
+        <form action={signOut}>
+          <DropdownMenuItem asChild className="min-h-11 px-3">
+            <button type="submit" className="w-full">
+              <LogOut aria-hidden="true" />
+              Abmelden
+            </button>
+          </DropdownMenuItem>
+        </form>
       </DropdownMenuContent>
     </DropdownMenu>
   )

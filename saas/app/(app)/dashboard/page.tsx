@@ -1,21 +1,7 @@
-import { LayoutDashboard } from "lucide-react";
+import { WorkspacePage } from "@/components/workspace/server";
 
-import { EmptyState } from "@/components/layout/empty-state";
-import { PageHeader } from "@/components/layout/page-header";
+export const instant = false;
 
 export default function DashboardPage() {
-  return (
-    <>
-      <PageHeader
-        title="Dashboard"
-        description="Dein Überblick über Arbeitsplätze und Räume."
-      />
-      <EmptyState
-        icon={LayoutDashboard}
-        title="Dein Dashboard wird vorbereitet"
-        description="Hier findest du bald die wichtigsten Informationen zu deinem Büro und deinem Team."
-        phase="Phase 4"
-      />
-    </>
-  );
+  return <WorkspacePage page="dashboard" />;
 }

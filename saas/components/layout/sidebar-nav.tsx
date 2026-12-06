@@ -63,9 +63,9 @@ type LinkProps = {
 }
 
 const baseLink =
-  "relative flex items-center text-sm font-medium transition-colors text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+  "relative flex items-center text-sm font-medium transition-colors text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring"
 const activeLink =
-  "bg-primary-gradient text-sidebar-primary-foreground shadow-pill hover:bg-transparent hover:text-sidebar-primary-foreground"
+  "bg-primary-gradient text-sidebar-primary-foreground shadow-pill hover:text-sidebar-primary-foreground"
 
 function FullLink({ item, active, onNavigate }: LinkProps) {
   const Icon = item.icon
@@ -76,7 +76,7 @@ function FullLink({ item, active, onNavigate }: LinkProps) {
       onNavigate={onNavigate}
       className={cn(
         baseLink,
-        "min-h-11 gap-3 rounded-full px-4 py-2",
+        "min-h-11 gap-3 rounded-xl px-4 py-2",
         active && activeLink
       )}
     >
@@ -103,7 +103,7 @@ function RailLink({ item, active, onNavigate }: LinkProps) {
           onNavigate={onNavigate}
           className={cn(
             baseLink,
-            "size-11 justify-center rounded-full",
+            "size-11 justify-center rounded-xl",
             active && activeLink
           )}
         >
