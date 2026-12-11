@@ -3,7 +3,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, Prisma } from "@/app/generated/prisma/client";
 
 type Claims = { sub: string; role: "authenticated"; email?: string };
-const globalDb = globalThis as unknown as { workspaceDb?: PrismaClient };
+const globalDb = globalThis as unknown as { workspaceDb?: PrismaClient; healthDb?: PrismaClient };
 
 function baseClient() {
   const connectionString = process.env.DATABASE_URL;
@@ -16,6 +16,12 @@ function baseClient() {
   const db = globalDb.workspaceDb ?? new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
   if (process.env.NODE_ENV !== "production") globalDb.workspaceDb = db;
   return db;
+}
+
+export async function pingDatabase() {
+  const db = globalDb.healthDb ?? baseClient();
+  globalDb.healthDb = db;
+  await db.$queryRaw`SELECT 1`;
 }
 
 /**
