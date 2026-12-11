@@ -43,6 +43,6 @@ export function checkReadiness() {
       return true;
     },
     auth: (signal) => checkSupabaseService("/auth/v1/health", signal),
-    storage: (signal) => checkSupabaseService("/storage/v1/", signal),
+    storage: (signal) => checkSupabaseService("/storage/v1/health", signal),
   });
 }

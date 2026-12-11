@@ -197,7 +197,7 @@ Detaillierte Optionen (Aufwand/Genauigkeit/Kosten) legt der Import-Agent zu Begi
 
 - Intervall 5 min (pg_cron), Aufbewahrung: Rohdaten 30 Tage, danach Tagesaggregate.
 - Admin-Seite „Systemstatus“: Ampel + Text, Komponenten, Antwortzeiten, Verfügbarkeit 24 h/7 T/30 T, Vorfälle, Fehlerübersicht, Pipeline-Status, Schwellenwerte, Warnungen **nur im Dashboard**.
-- `GET /api/health` prüft keine Abhängigkeiten. `GET /api/health/ready` prüft konfigurierte Laufzeitvariablen, `SELECT 1` über Prisma sowie Supabase Auth (`/auth/v1/health`) und Storage (`/storage/v1/`); jede einzelne Prüfung ist auf 1 s begrenzt. Fehlende Konfiguration oder DB-Ausfall ergibt `ausgefallen`, Auth-/Storage-Ausfall `eingeschränkt`, andernfalls `ok`. Öffentlich wird nur der Gesamtstatus ausgegeben.
+- `GET /api/health` prüft keine Abhängigkeiten. `GET /api/health/ready` prüft konfigurierte Laufzeitvariablen, `SELECT 1` über Prisma sowie Supabase Auth (`/auth/v1/health`) und Storage (`/storage/v1/health`); jede einzelne Prüfung ist auf 1 s begrenzt. Fehlende Konfiguration oder DB-Ausfall ergibt `ausgefallen`, Auth-/Storage-Ausfall `eingeschränkt`, andernfalls `ok`. Öffentlich wird nur der Gesamtstatus ausgegeben.
 - Health-Endpunkte begrenzen Anfragen auf 60 pro Minute und Client-IP je Prozessinstanz. Das In-Memory-Limit ist keine verteilte Begrenzung; für mehrere Instanzen ist ergänzend ein Plattform-Limit erforderlich.
 - Strukturierte JSON-Logs mit validierter Korrelations-ID (`x-request-id` aus `proxy.ts`), ohne Secrets/PII oder Komponentenfehlerdetails; unbehandelte Fehler an Sentry (EU).
 - **Sichtbarkeit (festgelegt):** Plattform-Super-Admin sieht alles; Mandanten-Admins sehen den Plattform-Komponentenstatus ohne Details und nur eigene Pipeline-Fehler.
