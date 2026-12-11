@@ -23,7 +23,7 @@ function isConfigured() {
   }
 }
 
-async function checkSupabaseService(path: string, signal: AbortSignal) {
+async function checkSupabaseService(path: string, signal: AbortSignal, checkBody = false) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return false;
@@ -33,16 +33,20 @@ async function checkSupabaseService(path: string, signal: AbortSignal) {
     signal,
     cache: "no-store",
   });
-  return response.ok;
+  if (!response.ok) return false;
+  if (!checkBody) return true;
+  const body: unknown = await response.json();
+  return typeof body === "object" && body !== null &&
+    "healthy" in body && body.healthy === true;
 }
 
 export function checkReadiness() {
   return evaluateReadiness(isConfigured(), {
-    database: async () => {
-      await pingDatabase();
+    database: async (signal) => {
+      await pingDatabase(signal);
       return true;
     },
     auth: (signal) => checkSupabaseService("/auth/v1/health", signal),
-    storage: (signal) => checkSupabaseService("/storage/v1/health", signal),
+    storage: (signal) => checkSupabaseService("/storage/v1/health", signal, true),
   });
 }
