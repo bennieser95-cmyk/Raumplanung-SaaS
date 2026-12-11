@@ -239,4 +239,40 @@ Der Wächter wird als Vorlage unter `.github/agents/waechter.agent.md` und `.git
 
 ## 14. Setup und Tests
 
-Wird in Phase 1 ergänzt (lokale Supabase mit Docker, `bun install`, `.env.local`, `bunx supabase start`, `bun run test`, `bunx supabase test db`, `bunx playwright test`).
+Alle folgenden Befehle im Verzeichnis `saas/` ausführen. Voraussetzung sind Bun
+(Version siehe `packageManager` in `package.json`) und ein laufender Docker-Daemon.
+Die Supabase CLI ist bereits als versionierte Dev-Dependency enthalten; die
+vorhandene Konfiguration und Migrationen unter `supabase/` nicht erneut initialisieren.
+
+```sh
+bun install --frozen-lockfile
+bunx supabase start
+bunx supabase status
+cp .env.example .env.local
+```
+
+In `.env.local` die Werte aus `supabase status` gemäß `.env.example` eintragen;
+`NEXT_PUBLIC_APP_URL` ist lokal `http://localhost:3000`. Diese Datei und die
+Statusausgabe enthalten sensible Schlüssel und dürfen nicht eingecheckt oder
+veröffentlicht werden. Lokal nutzen `DATABASE_URL` und `DIRECT_URL` beide die
+ausgegebene DB-URL ohne Cloud-Pooler- oder TLS-Parameter. Danach `bun run dev`
+starten; `bunx supabase stop` beendet den lokalen Stack.
+
+Für das Cloud-Dev-Projekt ausschließlich die Projekt-Ref `nojkevaqbjllfhhehxok`
+verwenden. Nach `bunx supabase login` (alternativ ein passend eingeschränktes
+`SUPABASE_ACCESS_TOKEN` lokal setzen) verknüpfen:
+
+```sh
+bunx supabase link --project-ref nojkevaqbjllfhhehxok
+```
+
+Projektzugriff und gegebenenfalls das Datenbankpasswort sind erforderlich.
+Cloud-URLs und Schlüssel aus dem Dashboard in die ignorierte `.env.local`
+übernehmen; Datenbankverbindungen wie in `.env.example` beschrieben mit TLS
+konfigurieren. Nicht mit dem Produktivprojekt verknüpfen und kein `db push`
+oder `db reset` gegen Cloud-Daten ausführen. Der Link ersetzt nicht die lokale
+Supabase-Instanz und wendet keine Migrationen an.
+
+Prüfungen: `bun run lint`, `bun run typecheck`, `bun run test`, `bun run build`;
+bei laufendem lokalen Stack zusätzlich `bunx supabase test db`. Für Browser-Tests
+siehe `saas/tests/README.md`. Keine Secrets in die Vorlage oder in Git aufnehmen.
